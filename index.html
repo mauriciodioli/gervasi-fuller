@@ -813,23 +813,52 @@ const flagMap = {es:'🇦🇷',en:'🇬🇧',fr:'🇫🇷',de:'🇩🇪',it:'�
 let currentLang = 'es';
 
 function applyLang(lang){
+  if(!translations[lang]) return;
   currentLang = lang;
   const t = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.getAttribute('data-i18n');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
     if(t[k] !== undefined) el.innerHTML = t[k];
   });
-  document.getElementById('langBtn').textContent = `${flagMap[lang]} ${lang.toUpperCase()} ▾`;
+  var btn = document.getElementById('langBtn');
+  if(btn) btn.textContent = flagMap[lang] + ' ' + lang.toUpperCase() + ' ▾';
   document.documentElement.lang = lang;
+  // Update page title
+  var titles = {es:'Gervasi – Optimizador Fuller',en:'Gervasi – Fuller Optimizer',fr:'Gervasi – Optimiseur Fuller',de:'Gervasi – Fuller Optimierer',it:'Gervasi – Ottimizzatore Fuller',pl:'Gervasi – Optymalizator Fuller',pt:'Gervasi – Otimizador Fuller'};
+  document.title = titles[lang] || 'Gervasi – Fuller Optimizer';
 }
 
-// Lang dropdown
-document.getElementById('langBtn').addEventListener('click', e=>{
+// Lang dropdown toggle
+var langBtn = document.getElementById('langBtn');
+var langDropdown = document.getElementById('langDropdown');
+
+langBtn.addEventListener('click', function(e){
   e.stopPropagation();
-  document.getElementById('langDropdown').classList.toggle('open');
+  langDropdown.classList.toggle('open');
 });
-document.addEventListener('click', ()=> document.getElementById('langDropdown').classList.remove('open'));
-document.querySelectorAll('[data-lang]').forEach(a=>{
-  a.addEventListener('click', e=>{
+
+document.addEventListener('click', function(){
+  langDropdown.classList.remove('open');
+});
+
+// Prevent dropdown from closing when clicking inside it
+langDropdown.addEventListener('click', function(e){
+  e.stopPropagation();
+});
+
+document.querySelectorAll('[data-lang]').forEach(function(a){
+  a.addEventListener('click', function(e){
     e.preventDefault();
-    
+    var lang = a.getAttribute('data-lang');
+    applyLang(lang);
+    langDropdown.classList.remove('open');
+  });
+});
+
+// Apply default language on load
+document.addEventListener('DOMContentLoaded', function(){
+  applyLang('es');
+});
+</script>
+</body>
+</html>
