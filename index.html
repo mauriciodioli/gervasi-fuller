@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Gervasi – Fuller Curve Optimizer</title>
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='48' height='48' x='2' y='2' rx='6' fill='%23C8102E'/><rect width='48' height='48' x='52' y='2' rx='6' fill='%230057A8'/><rect width='48' height='48' x='2' y='52' rx='6' fill='%23F5A800'/><rect width='48' height='48' x='52' y='52' rx='6' fill='%2300A550'/></svg>"/>
+<link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='48' height='48' x='2' y='2' rx='6' fill='%23C8102E'/><rect width='48' height='48' x='52' y='2' rx='6' fill='%230057A8'/><rect width='48' height='48' x='2' y='52' rx='6' fill='%23F5A800'/><rect width='48' height='48' x='52' y='52' rx='6' fill='%2300A550'/></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
@@ -121,8 +124,12 @@
 
   /* ─── CTA ─── */
   .cta-section{padding:6rem;text-align:center;position:relative;overflow:hidden;}
-  .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,16,46,.18), transparent);}
+  .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,16,46,.18), transparent);pointer-events:none;}
   .cta-section .section-title{font-size:clamp(2.5rem,5vw,4.5rem);}
+  .cta-section .section-label,
+  .cta-section .section-title,
+  .cta-section p,
+  .cta-section div{position:relative;z-index:1;}
 
   /* ─── FOOTER ─── */
   footer{background:var(--grey);border-top:1px solid rgba(255,255,255,.07);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
@@ -431,7 +438,7 @@
   <p style="color:#999;font-size:1rem;max-width:520px;margin:1.2rem auto 2.4rem;line-height:1.7;" data-i18n="cta_sub">Contactá con el equipo de Gervasi para integrar el optimizador Fuller en tu planta de áridos.</p>
   <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
     <a href="https://www.gervasi.eu/es/" target="_blank" class="btn-primary" data-i18n="cta_btn1">Visitar gervasi.eu</a>
-    <a href="https://www.gervasi.eu/es/contactos/" class="btn-outline" data-i18n="cta_btn2">Escribir al equipo</a>
+    <a href="https://www.gervasi.eu/es/contactos/" target="_blank" class="btn-outline" data-i18n="cta_btn2">Escribir al equipo</a>
   </div>
 </section>
 
